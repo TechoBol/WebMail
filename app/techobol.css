@@ -397,3 +397,75 @@
     var(--tb-login-panel-logo) no-repeat 1.75rem 1.75rem / auto 2.5rem,
     var(--tb-panel-bg);
 }
+
+/* =============================================================================
+   App: formas redondeadas
+   -----------------------------------------------------------------------------
+   Filas de carpetas y de correos redondeadas y, en escritorio, la lista y el
+   panel de lectura como tarjetas sobre un fondo de página, en lugar de paneles
+   rectos pegados. Solo estilos: se apoya en atributos data-* de Bulwark.
+   ============================================================================= */
+:root {
+  --tb-shell-bg: var(--tb-gray-bg);   /* fondo detrás de las tarjetas */
+  --tb-pane-radius: 1rem;             /* 16 px */
+  --tb-row-radius: var(--radius-lg);  /* 12 px */
+}
+.dark {
+  --tb-shell-bg: #0a0a0a;
+}
+
+/* Carpetas: cápsula con margen; la activa, fondo suave y rayita roja curva. */
+[data-testid="folder-row"] {
+  width: auto;
+  margin-inline: 0.5rem;
+  border-radius: var(--tb-row-radius);
+}
+[data-testid="folder-row"][data-selected="true"] {
+  border-inline-start-color: transparent;
+  background:
+    linear-gradient(var(--color-primary), var(--color-primary)) no-repeat 0.25rem 50% / 3px 55%,
+    var(--color-selection);
+  color: var(--color-selection-foreground);
+}
+[dir="rtl"] [data-testid="folder-row"][data-selected="true"] {
+  background-position: calc(100% - 0.25rem) 50%, 0 0;
+}
+
+/* Correos: filas redondeadas con aire alrededor y sin la línea recta entre
+   filas. La lista es virtual y mide la altura de cada fila: un margen
+   vertical la descuadraría, así que la separación es un borde transparente
+   (entra en la medida) y el fondo se recorta por dentro de él. */
+[data-testid="email-list-item"] {
+  margin-inline: 0.375rem;
+  border-radius: var(--tb-row-radius);
+  border-block: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* Escritorio: tarjetas flotantes. */
+@media (width >= 64rem) {
+  /* Barra de iconos y panel de carpetas sobre el fondo de página. */
+  .w-14:has(> [data-window-rail]) {
+    background: var(--tb-shell-bg);
+    border-right-color: transparent !important; /* Bulwark la pone en línea */
+  }
+  div:has(> nav[data-pane="folders"]) {
+    background: var(--tb-shell-bg);
+    border-inline-end-color: transparent;
+  }
+
+  /* Lista + lectura: dos tarjetas con separación. */
+  main:has(section[data-pane="reader"]) {
+    background: var(--tb-shell-bg);
+    padding: 0.5rem 0.5rem 0.5rem 0;
+  }
+  main:has(section[data-pane="reader"]) > div:has(> section[data-pane="reader"]) {
+    gap: 0.5rem;
+  }
+  main section:has(~ section[data-pane="reader"]),
+  main section[data-pane="reader"] {
+    border: 1px solid var(--color-border);
+    border-radius: var(--tb-pane-radius);
+    overflow: hidden;
+  }
+}
