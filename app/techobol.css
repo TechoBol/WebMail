@@ -1,0 +1,319 @@
+/* =============================================================================
+   Techobol: identidad visual del webmail
+   -----------------------------------------------------------------------------
+   Capa propia del fork. Se carga después de globals.css (ver
+   app/(main)/layout.tsx), así que sus variables reemplazan los valores por
+   defecto de Bulwark sin editar globals.css, y una actualización de upstream
+   no choca con estos cambios.
+
+   Referencia: sistema de diseño de los sistemas internos. Colores del grupo:
+   rojo (marca y acción principal), negro (texto y barra lateral), azul
+   (información, no leídos, enlaces), verde (éxito) y blanco (superficies).
+
+   Solo modo claro: el modo oscuro de Bulwark queda intacto y se bloquea por
+   política de administración (Admin > Temas: modo claro + bloquear).
+
+   Contraste (WCAG 2.1, texto normal 4.5:1):
+     blanco sobre #D90404 ........ 5.3:1  (botón principal)
+     blanco sobre #C40404 ........ 6.2:1  (botón destructivo)
+     #666666 sobre #F2F2F2 ....... 5.1:1  (texto secundario sobre gris)
+     #1A1A1A sobre #F9A825 ....... 8.9:1  (aviso)
+     blanco sobre #2563EB ........ 5.2:1  (información)
+     blanco sobre #2E7D32 ........ 5.1:1  (éxito)
+   El rojo de marca (#F20505) da 4.4:1 con texto blanco: se usa solo como
+   adorno, nunca debajo de texto.
+   ============================================================================= */
+
+/* Poppins (SIL OFL 1.1, ver app/fonts/poppins/OFL.txt), alojada localmente. */
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("./fonts/poppins/poppins-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("./fonts/poppins/poppins-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url("./fonts/poppins/poppins-latin-ext-500-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url("./fonts/poppins/poppins-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("./fonts/poppins/poppins-latin-ext-600-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("./fonts/poppins/poppins-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("./fonts/poppins/poppins-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("./fonts/poppins/poppins-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* ── Paleta base del grupo (para usar en otras reglas de esta capa) ── */
+  --tb-red: #f20505;          /* rojo de marca, solo como adorno */
+  --tb-red-strong: #d90404;   /* rojo con texto blanco encima */
+  --tb-red-deep: #c40404;     /* errores y acciones destructivas */
+  --tb-red-soft: #fff1f1;     /* fondos rojizos suaves */
+  --tb-black: #1a1a1a;
+  --tb-black-hover: #2a2a2a;
+  --tb-blue: #2563eb;
+  --tb-blue-soft: #eff6ff;
+  --tb-green: #2e7d32;
+  --tb-green-soft: #e8f5e9;
+  --tb-amber: #f9a825;
+  --tb-amber-soft: #fff8e1;
+  --tb-gray-bg: #f2f2f2;
+  --tb-gray-hover: #fafafa;
+  --tb-text-secondary: #666666;
+  --tb-text-disabled: #9a9a9a;
+  --tb-border: #dddddd;
+  --tb-divider: #eaeaea;
+
+  /* ── Tipografía ── */
+  --font-sans:
+    "Poppins",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    "Noto Sans Thai",
+    "Leelawadee UI",
+    Tahoma,
+    sans-serif;
+
+  /* ── Radios: más redondeados, como los sistemas internos (8 / 12 / 16 / 24 px) ──
+     Reemplazan la escala de Tailwind, así cada rounded-* de Bulwark sube
+     un escalón sin tocar sus componentes. */
+  --radius-sm: 0.375rem; /*  6px */
+  --radius-md: 0.5rem;   /*  8px */
+  --radius-lg: 0.75rem;  /* 12px */
+  --radius-xl: 1rem;     /* 16px */
+  --radius-2xl: 1.25rem; /* 20px */
+  --radius-3xl: 1.5rem;  /* 24px */
+  /* Botones e inputs en cápsula (components/ui/button.tsx, input.tsx). */
+  --tb-radius-control: 9999px;
+
+  /* ── Tokens de Bulwark ── */
+  --color-border: var(--tb-divider);
+  --color-input: var(--tb-border);
+  --color-ring: var(--tb-black);
+  --color-background: #ffffff;
+  --color-foreground: var(--tb-black);
+  /* --brand-* vienen de DOMAIN_BRANDING: cada dominio puede tener su color. */
+  --color-primary: var(--brand-primary, var(--tb-red-strong));
+  --color-primary-foreground: var(--brand-primary-foreground, #ffffff);
+  --color-secondary: var(--tb-gray-bg);
+  --color-secondary-foreground: var(--tb-black);
+  --color-muted: var(--tb-gray-bg);
+  --color-muted-foreground: var(--tb-text-secondary);
+  --color-accent: var(--brand-accent, var(--tb-gray-bg));
+  --color-accent-foreground: var(--brand-accent-foreground, var(--tb-black));
+  --color-destructive: var(--tb-red-deep);
+  --color-destructive-foreground: #ffffff;
+  --color-popover: #ffffff;
+  --color-popover-foreground: var(--tb-black);
+
+  --color-sidebar: var(--tb-gray-hover);
+  --color-sidebar-foreground: var(--tb-black);
+  --color-sidebar-border: var(--tb-divider);
+  --color-sidebar-accent: var(--tb-gray-bg);
+  --color-sidebar-accent-foreground: var(--tb-black);
+
+  --color-card: #ffffff;
+  --color-card-foreground: var(--tb-black);
+
+  --color-success: var(--tb-green);
+  --color-success-foreground: #ffffff;
+  --color-warning: var(--tb-amber);
+  --color-warning-foreground: var(--tb-black);
+  --color-info: var(--tb-blue);
+  --color-info-foreground: #ffffff;
+
+  /* Correo seleccionado: fondo rojizo suave, texto negro. */
+  --color-selection: var(--tb-red-soft);
+  --color-selection-foreground: var(--tb-black);
+
+  /* No leídos en azul: se distingue del rojo de errores y alertas. */
+  --color-unread: var(--tb-blue);
+
+  --color-chart-1: var(--tb-red-strong);
+  --color-chart-2: var(--tb-black);
+  --color-chart-3: var(--tb-blue);
+  --color-chart-4: var(--tb-green);
+  --color-chart-5: #f59e0b;
+}
+
+/* =============================================================================
+   Login (components/auth/login-frame.tsx + app/login.css)
+   -----------------------------------------------------------------------------
+   Como el login de los sistemas internos: panel de marca oscuro con brillo rojo y el
+   formulario sobre fondo gris, sin tarjeta. Escritorio: panel a la izquierda.
+   Celular: panel arriba, bajo, y el formulario debajo.
+   Solo aplica con el login por defecto: si el admin elige una imagen de fondo
+   (data-login-bg) o el diseño "split", manda la configuración de Bulwark.
+   ============================================================================= */
+:root {
+  /* Logo del panel (versión para fondo oscuro) y su frase. La frase es
+     decorativa: los lectores de pantalla la omiten. */
+  --tb-login-panel-logo: url("/branding/techobol/logo-white.svg");
+  --tb-login-title: "Tu correo de trabajo, en un solo lugar.";
+}
+
+:root:not([data-login-bg]):not([data-login-layout="split"]) {
+  & .login-backdrop {
+    background: var(--tb-gray-bg);
+  }
+
+  & .login-stage {
+    justify-content: flex-start;
+    gap: 1.25rem;
+    padding: calc(0.75rem + env(safe-area-inset-top)) 0.75rem calc(1.75rem + env(safe-area-inset-bottom));
+  }
+
+  /* Panel de marca */
+  & .login-stage::before {
+    content: var(--tb-login-title) / "";
+    align-self: stretch;
+    display: flex;
+    align-items: flex-end;
+    min-height: 10rem;
+    padding: 1.75rem;
+    padding-top: 5.25rem;
+    border-radius: 1.75rem;
+    background:
+      var(--tb-login-panel-logo) no-repeat 1.75rem 1.75rem / auto 2.5rem,
+      radial-gradient(circle at 100% 0%, rgb(242 5 5 / 0.55), rgb(242 5 5 / 0) 16rem),
+      var(--tb-black);
+    color: #ffffff;
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  /* El formulario va sobre el gris, sin tarjeta. */
+  & .login-card {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  & .login-panel {
+    max-width: 26rem;
+  }
+
+  /* El logo ya está en el panel: en la tarjeta no se repite. */
+  & .login-card > div:first-child > div:has(> img:only-child) {
+    display: none;
+  }
+
+  /* Campos y botón principal más altos, como en los sistemas internos (52 y 54 px). */
+  & .login-card input:is([type="text"], [type="email"], [type="password"], :not([type])) {
+    height: 3.25rem;
+    padding-inline-start: 1.125rem;
+    background: #ffffff;
+    font-size: 0.9375rem;
+  }
+  & .login-card input:focus-visible {
+    box-shadow: 0 0 0 3px rgb(26 26 26 / 0.08);
+  }
+  & .login-card button[type="submit"] {
+    height: 3.375rem;
+    font-size: 1rem;
+  }
+  & .login-card label {
+    padding-inline-start: 0.25rem;
+    color: var(--tb-text-secondary);
+    font-weight: 500;
+  }
+}
+
+/* Celular: 16 px en los campos evita el zoom automático del iPhone. */
+@media (width < 48rem) {
+  :root:not([data-login-bg]):not([data-login-layout="split"]) .login-card input:is([type="text"], [type="email"], [type="password"], :not([type])) {
+    font-size: 1rem;
+  }
+}
+
+/* Escritorio: dos columnas, panel de marca a la izquierda. */
+@media (min-width: 64rem) {
+  :root:not([data-login-bg]):not([data-login-layout="split"]) {
+    & .login-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1.25rem;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 1.25rem;
+    }
+
+    & .login-stage::before {
+      align-items: center;
+      padding: 3rem;
+      background:
+        var(--tb-login-panel-logo) no-repeat 3rem 3rem / auto 3rem,
+        radial-gradient(circle 24rem at 100% 0%, rgb(242 5 5 / 0.5), rgb(242 5 5 / 0)),
+        var(--tb-black);
+      font-size: 2.5rem;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+
+    & .login-panel {
+      align-self: center;
+      justify-self: center;
+      width: 100%;
+    }
+  }
+}
+
+/* Más contraste (Accesibilidad): sin brillo. */
+:root[data-contrast="more"]:not([data-login-bg]):not([data-login-layout="split"]) .login-stage::before {
+  background:
+    var(--tb-login-panel-logo) no-repeat 1.75rem 1.75rem / auto 2.5rem,
+    var(--tb-black);
+}
