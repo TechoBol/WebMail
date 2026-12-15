@@ -10,16 +10,27 @@
    rojo (marca y acción principal), negro (texto y barra lateral), azul
    (información, no leídos, enlaces), verde (éxito) y blanco (superficies).
 
-   Solo modo claro: el modo oscuro de Bulwark queda intacto y se bloquea por
-   política de administración (Admin > Temas: modo claro + bloquear).
+   Dos modos: claro (:root) y oscuro (.dark), con la misma paleta. Cada
+   usuario elige el suyo; el admin puede fijar uno por defecto o bloquearlo
+   (Admin > Temas). El bloque .dark de esta capa reemplaza al de Bulwark.
 
-   Contraste (WCAG 2.1, texto normal 4.5:1):
+   Contraste (WCAG 2.1, texto normal 4.5:1)
+   Claro:
      blanco sobre #D90404 ........ 5.3:1  (botón principal)
      blanco sobre #C40404 ........ 6.2:1  (botón destructivo)
-     #666666 sobre #F2F2F2 ....... 5.1:1  (texto secundario sobre gris)
+     #595959 sobre #F2F2F2 ....... 6.3:1  (texto secundario sobre gris)
      #1A1A1A sobre #F9A825 ....... 8.9:1  (aviso)
      blanco sobre #2563EB ........ 5.2:1  (información)
      blanco sobre #2E7D32 ........ 5.1:1  (éxito)
+   Oscuro:
+     #F2F2F2 sobre #0F0F0F ....... 17:1   (texto)
+     #A6A6A6 sobre #171717 ....... 7.4:1  (texto secundario sobre tarjeta)
+     #0A0A0A sobre #EF4444 ....... 5.3:1  (botón principal: texto negro)
+     #EF4444 sobre #0F0F0F ....... 5.1:1  (rojo usado como texto)
+     #0A0A0A sobre #60A5FA ....... 7.8:1  (información)
+     #0A0A0A sobre #22C55E ....... 8.7:1  (éxito)
+   En oscuro el texto blanco no llega a 4.5:1 sobre ningún rojo que también
+   se lea sobre el fondo negro: por eso los botones rojos llevan texto negro.
    El rojo de marca (#F20505) da 4.4:1 con texto blanco: se usa solo como
    adorno, nunca debajo de texto.
    ============================================================================= */
@@ -106,10 +117,17 @@
   --tb-amber-soft: #fff8e1;
   --tb-gray-bg: #f2f2f2;
   --tb-gray-hover: #fafafa;
-  --tb-text-secondary: #666666;
+  --tb-text-secondary: #595959;
   --tb-text-disabled: #9a9a9a;
   --tb-border: #dddddd;
   --tb-divider: #eaeaea;
+
+  /* Superficies que cambian con el modo (ver .dark más abajo) */
+  --tb-page-bg: var(--tb-gray-bg);          /* fondo de página (login) */
+  --tb-field-bg: #ffffff;                   /* fondo de campos */
+  --tb-focus-halo: rgb(26 26 26 / 0.08);    /* halo del campo enfocado */
+  --tb-panel-bg: var(--tb-black);           /* panel de marca */
+  --tb-panel-border: transparent;
 
   /* ── Tipografía ── */
   --font-sans:
@@ -187,11 +205,72 @@
   --color-chart-5: #f59e0b;
 }
 
+/* ── Modo oscuro ──
+   Negro de base, rojo para la acción principal, azul para foco, información
+   y no leídos, verde para éxito. Reemplaza el .dark de Bulwark (misma
+   especificidad, se carga después). Los --brand-dark-* de DOMAIN_BRANDING
+   siguen mandando si un dominio los define. */
+.dark {
+  --tb-page-bg: #0a0a0a;
+  --tb-field-bg: #141414;
+  --tb-focus-halo: rgb(242 242 242 / 0.1);
+  --tb-panel-bg: #161616;
+  --tb-panel-border: #262626;
+  --tb-text-secondary: #a6a6a6;
+
+  --color-border: #2b2b2b;
+  --color-input: #3a3a3a;
+  --color-ring: #60a5fa;
+  --color-background: #0f0f0f;
+  --color-foreground: #f2f2f2;
+  --color-primary: var(--brand-dark-primary, #ef4444);
+  --color-primary-foreground: var(--brand-dark-primary-foreground, #0a0a0a);
+  --color-secondary: #232323;
+  --color-secondary-foreground: #f2f2f2;
+  --color-muted: #232323;
+  --color-muted-foreground: #a6a6a6;
+  --color-accent: var(--brand-dark-accent, #262626);
+  --color-accent-foreground: var(--brand-dark-accent-foreground, #f2f2f2);
+  --color-destructive: #f87171;
+  --color-destructive-foreground: #0a0a0a;
+  --color-popover: #1c1c1c;
+  --color-popover-foreground: #f2f2f2;
+
+  --color-sidebar: #0a0a0a;
+  --color-sidebar-foreground: #f2f2f2;
+  --color-sidebar-border: #222222;
+  --color-sidebar-accent: #1c1c1c;
+  --color-sidebar-accent-foreground: #f2f2f2;
+
+  --color-card: #171717;
+  --color-card-foreground: #f2f2f2;
+
+  --color-success: #22c55e;
+  --color-success-foreground: #0a0a0a;
+  --color-warning: #fbbf24;
+  --color-warning-foreground: #0a0a0a;
+  --color-info: #60a5fa;
+  --color-info-foreground: #0a0a0a;
+
+  /* Correo seleccionado: rojo tenue, como en claro. */
+  --color-selection: rgb(239 68 68 / 0.16);
+  --color-selection-foreground: #f2f2f2;
+
+  --color-unread: #60a5fa;
+
+  --color-chart-1: #ef4444;
+  --color-chart-2: #f2f2f2;
+  --color-chart-3: #60a5fa;
+  --color-chart-4: #4ade80;
+  --color-chart-5: #fbbf24;
+}
+
 /* =============================================================================
    Login (components/auth/login-frame.tsx + app/login.css)
    -----------------------------------------------------------------------------
    Como el login de los sistemas internos: panel de marca oscuro con brillo rojo y el
-   formulario sobre fondo gris, sin tarjeta. Escritorio: panel a la izquierda.
+   formulario sobre el fondo de página, sin tarjeta. Los colores salen de los
+   tokens, así que funciona igual en modo claro y oscuro. Escritorio: panel a la izquierda.
    Celular: panel arriba, bajo, y el formulario debajo.
    Solo aplica con el login por defecto: si el admin elige una imagen de fondo
    (data-login-bg) o el diseño "split", manda la configuración de Bulwark.
@@ -205,7 +284,7 @@
 
 :root:not([data-login-bg]):not([data-login-layout="split"]) {
   & .login-backdrop {
-    background: var(--tb-gray-bg);
+    background: var(--tb-page-bg);
   }
 
   & .login-stage {
@@ -226,8 +305,9 @@
     border-radius: 1.75rem;
     background:
       var(--tb-login-panel-logo) no-repeat 1.75rem 1.75rem / auto 2.5rem,
-      radial-gradient(circle at 100% 0%, rgb(242 5 5 / 0.55), rgb(242 5 5 / 0) 16rem),
-      var(--tb-black);
+      radial-gradient(circle at 100% 0%, rgb(242 5 5 / 0.55), rgb(242 5 5 / 0) 16rem) no-repeat,
+      var(--tb-panel-bg);
+    border: 1px solid var(--tb-panel-border);
     color: #ffffff;
     font-size: 1.375rem;
     font-weight: 600;
@@ -255,11 +335,11 @@
   & .login-card input:is([type="text"], [type="email"], [type="password"], :not([type])) {
     height: 3.25rem;
     padding-inline-start: 1.125rem;
-    background: #ffffff;
+    background: var(--tb-field-bg);
     font-size: 0.9375rem;
   }
   & .login-card input:focus-visible {
-    box-shadow: 0 0 0 3px rgb(26 26 26 / 0.08);
+    box-shadow: 0 0 0 3px var(--tb-focus-halo);
   }
   & .login-card button[type="submit"] {
     height: 3.375rem;
@@ -267,7 +347,7 @@
   }
   & .login-card label {
     padding-inline-start: 0.25rem;
-    color: var(--tb-text-secondary);
+    color: var(--color-muted-foreground);
     font-weight: 500;
   }
 }
@@ -296,8 +376,8 @@
       padding: 3rem;
       background:
         var(--tb-login-panel-logo) no-repeat 3rem 3rem / auto 3rem,
-        radial-gradient(circle 24rem at 100% 0%, rgb(242 5 5 / 0.5), rgb(242 5 5 / 0)),
-        var(--tb-black);
+        radial-gradient(circle 24rem at 100% 0%, rgb(242 5 5 / 0.5), rgb(242 5 5 / 0)) no-repeat,
+        var(--tb-panel-bg);
       font-size: 2.5rem;
       line-height: 1.15;
       letter-spacing: -0.03em;
@@ -315,5 +395,5 @@
 :root[data-contrast="more"]:not([data-login-bg]):not([data-login-layout="split"]) .login-stage::before {
   background:
     var(--tb-login-panel-logo) no-repeat 1.75rem 1.75rem / auto 2.5rem,
-    var(--tb-black);
+    var(--tb-panel-bg);
 }
